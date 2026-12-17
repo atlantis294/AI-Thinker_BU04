@@ -19,6 +19,10 @@
 #include "deca_device_api.h"
 #include "deca_version.h"
 #include "uwb.h"
+#include "stm32f1xx_hal.h"
+
+#define Sleep(x) HAL_Delay(x)
+#define _dbg_printf(...) ((void)0)
 // -------------------------------------------------------------------------------------------------------------------
 // Module Macro definitions and enumerations
 //
@@ -1733,8 +1737,8 @@ void dwt_settxantennadelay(uint16_t txDelay)
  *                         The extended PHR mode allows to transmit frames of up to 1023 bytes (including 2 byte CRC)
  *                         if > 127 is programmed, DWT_PHRMODE_EXT needs to be set in the phrMode configuration
  *                         see dwt_configure function
- * @param txDataBytes    - Pointer to the user’s buffer containing the data to send.
- * @param txBufferOffset - This specifies an offset in the DW IC’s TX Buffer at which to start writing data.
+ * @param txDataBytes    - Pointer to the userï¿½s buffer containing the data to send.
+ * @param txBufferOffset - This specifies an offset in the DW ICï¿½s TX Buffer at which to start writing data.
  *
  * output parameters
  *
@@ -2360,14 +2364,14 @@ uint32_t dwt_readtxtimestamplo32(void)
 *
 * no return value
 * 
-* @brief  ÓÃÓÚ¶ÁÈ¡PDOA½á¹û£¬ËüÊÇIpatovºÍSTS POAÖ®¼äµÄÏàÎ»²î(ÔÚPDOAÄ£Ê½1ÖÐ)
-* »òÁ½¸öSTS poa (PDOAÄ£Ê½3)£¬ÊÓPDOAµÄÔË×÷Ä£Ê½¶ø¶¨¡£(POA -µ½´ï½×¶Î)
+* @brief  ï¿½ï¿½ï¿½Ú¶ï¿½È¡PDOAï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ipatovï¿½ï¿½STS POAÖ®ï¿½ï¿½ï¿½ï¿½ï¿½Î»ï¿½ï¿½(ï¿½ï¿½PDOAÄ£Ê½1ï¿½ï¿½)
+* ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½STS poa (PDOAÄ£Ê½3)ï¿½ï¿½ï¿½ï¿½PDOAï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä£Ê½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½(POA -ï¿½ï¿½ï¿½ï¿½×¶ï¿½)
 *
-* ×¢:Òª×ª»»³É¶ÈÊý:float pdoa_deg = ((float)pdoa / (1 << 11)) * 180 / M_PI
+* ×¢:Òª×ªï¿½ï¿½ï¿½É¶ï¿½ï¿½ï¿½:float pdoa_deg = ((float)pdoa / (1 << 11)) * 180 / M_PI
 *
-* ÊäÈë²ÎÊý
+* ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 *
-* Êä³ö²ÎÊý- PDOA½á¹û(ÒÔ[1:-11]»¡¶Èµ¥Î»Ç©Êð)
+* ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½- PDOAï¿½ï¿½ï¿½(ï¿½ï¿½[1:-11]ï¿½ï¿½ï¿½Èµï¿½Î»Ç©ï¿½ï¿½)
 */
 int16_t dwt_readpdoa(void)
 {
@@ -3849,7 +3853,7 @@ void dwt_forcetrxoff(void)
  * @param enable - 1 to enable SNIFF mode, 0 to disable. When 0, all other parameters are not taken into account.
  * @param timeOn - duration of receiver ON phase, expressed in multiples of PAC size. The counter automatically adds 1 PAC
  *                 size to the value set. Min value that can be set is 1 (i.e. an ON time of 2 PAC size), max value is 15.
- * @param timeOff - duration of receiver OFF phase, expressed in multiples of 128/125 µs (~1 µs). Max value is 255.
+ * @param timeOff - duration of receiver OFF phase, expressed in multiples of 128/125 ï¿½s (~1 ï¿½s). Max value is 255.
  *
  * output parameters
  *
@@ -4426,7 +4430,7 @@ float dwt_convertrawtemperature(uint8_t raw_temp)
 {
     float realtemp;
 
-    // the User Manual formula is: Temperature (°C) = ( (SAR_LTEMP ?OTP_READ(Vtemp @ 20°C) ) x 1.05)        // Vtemp @ 20°C
+    // the User Manual formula is: Temperature (ï¿½C) = ( (SAR_LTEMP ?OTP_READ(Vtemp @ 20ï¿½C) ) x 1.05)        // Vtemp @ 20ï¿½C
     realtemp = (float)((raw_temp - pdw3000local->tempP) * 1.05f) + 20.0f;
     return realtemp;
 }

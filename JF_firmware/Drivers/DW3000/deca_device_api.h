@@ -409,7 +409,7 @@ typedef enum
  * Structure for setting device configuration via dwt_configure() function
  *
  */
-__packed typedef struct
+typedef struct __packed
 {
     uint8_t chan ;           //!< Channel number (5 or 9)
     uint8_t txPreambLength ; //!< DWT_PLEN_64..DWT_PLEN_4096

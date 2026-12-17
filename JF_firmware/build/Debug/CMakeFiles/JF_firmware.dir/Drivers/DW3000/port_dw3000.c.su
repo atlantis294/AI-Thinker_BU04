@@ -3,7 +3,7 @@
 /home/jf/Documents/These_CAS_ISL/AI-Thinker_BU04/JF_firmware/Drivers/DW3000/port_dw3000.c:35:6:wakeup_device_with_io	8	static
 /home/jf/Documents/These_CAS_ISL/AI-Thinker_BU04/JF_firmware/Drivers/DW3000/port_dw3000.c:42:6:deca_sleep	16	static
 /home/jf/Documents/These_CAS_ISL/AI-Thinker_BU04/JF_firmware/Drivers/DW3000/port_dw3000.c:47:6:deca_usleep	24	static
-/home/jf/Documents/These_CAS_ISL/AI-Thinker_BU04/JF_firmware/Drivers/DW3000/port_dw3000.c:52:17:decamutexon	16	static
-/home/jf/Documents/These_CAS_ISL/AI-Thinker_BU04/JF_firmware/Drivers/DW3000/port_dw3000.c:59:6:decamutexoff	16	static
+/home/jf/Documents/These_CAS_ISL/AI-Thinker_BU04/JF_firmware/Drivers/DW3000/port_dw3000.c:52:17:decamutexon	16	static,ignoring_inline_asm
+/home/jf/Documents/These_CAS_ISL/AI-Thinker_BU04/JF_firmware/Drivers/DW3000/port_dw3000.c:59:6:decamutexoff	16	static,ignoring_inline_asm
 /home/jf/Documents/These_CAS_ISL/AI-Thinker_BU04/JF_firmware/Drivers/DW3000/port_dw3000.c:66:6:Sleep	16	static
 /home/jf/Documents/These_CAS_ISL/AI-Thinker_BU04/JF_firmware/Drivers/DW3000/port_dw3000.c:71:6:_dbg_printf	4	static
