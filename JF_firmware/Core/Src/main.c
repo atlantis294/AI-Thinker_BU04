@@ -11,10 +11,6 @@
 /* --------------------------------------------------------------------------- */
 /* Options de debug / rôle                                                     */
 /* --------------------------------------------------------------------------- */
-#define ROLE_BOTH       0   /* envoie des POLL ET répond (comportement d'origine) */
-#define ROLE_INITIATOR  1   /* envoie des POLL uniquement                          */
-#define ROLE_RESPONDER  2   /* répond uniquement                                   */
-#define ROLE            ROLE_BOTH     /* <-- Mettre 1 sur une carte et 2 sur l'autre */
 
 #define USE_POLLING_IRQ 1   /* 1 = on scrute la broche IRQ dans le main (EXTI NVIC désactivé)
                                0 = on utilise l'EXTI (EXTI9_5_IRQHandler doit exister)     */
@@ -283,7 +279,6 @@ static void rx_ok_cb(const dwt_cb_data_t *cb_data)
       uint16_t rx_src  = rx_buffer[7] | (rx_buffer[8] << 8);
       uint8_t  rx_func = rx_buffer[9];
 
-#if (ROLE != ROLE_INITIATOR)
       if (rx_func == FUNC_POLL && (rx_dest == TARGET_ALL || rx_dest == my_id) && rx_src != my_id) {
         cnt_poll_rx++;
         tx_started = send_RESP(rx_src);
@@ -296,7 +291,6 @@ static void rx_ok_cb(const dwt_cb_data_t *cb_data)
         }
       }
       else
-#endif
       if (rx_func == FUNC_RESP && rx_dest == my_id && awaiting_resp &&
                (poll_dest == TARGET_ALL || poll_dest == rx_src)) {
         evt_t *e = evt_slot();
@@ -572,8 +566,6 @@ int main(void)
   // if (MY_ID_OVERRIDE) my_id = MY_ID_OVERRIDE;
 
   LOG("\r\n=== BU04 PDoA + Distance (build %s %s) ===\r\n", __DATE__, __TIME__);
-  LOG("ID=%04X  SYSCLK=%lu Hz  ROLE=%d  IRQ=%s\r\n", my_id,
-      (unsigned long)HAL_RCC_GetSysClockFreq(), ROLE, USE_POLLING_IRQ ? "polling" : "EXTI");
   
   dw_hw_reset();
 
@@ -642,7 +634,6 @@ int main(void)
     }
 
 
-#if (ROLE != ROLE_RESPONDER)
     if ((now - last_disc) >= disc_period) {
       // LOG("[POLL] decouverte (broadcast)\r\n");
       send_POLL(TARGET_ALL);
@@ -659,7 +650,6 @@ int main(void)
       }
       last_poll = now;
     }
-#endif
   }
 }
 

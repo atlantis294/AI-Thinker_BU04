@@ -1,25 +1,26 @@
 #!/usr/bin/env python3
-
-import serial
 import math
 import threading
 import time
 from collections import deque
 
-import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation
+import matplotlib.pyplot as plt
 from matplotlib.ticker import NullFormatter
+import serial
 
 # ----------------------------------------------------------------------------
 # PARAMÈTRES
 # ----------------------------------------------------------------------------
-PORT = "/dev/ttyUSB0"      # adapter selon votre port (/dev/ttyUSB0 ou /dev/ttyACM0)
+PORT = "/dev/ttyUSB0"  # adapter selon votre port (/dev/ttyUSB0 ou /dev/ttyACM0)
 BAUDRATE = 115200
-SMOOTH = 5                 # nombre de mesures moyennées pour la position affichée
-STALE_S = 3.0              # un point sans nouvelle mesure disparaît après ce délai (s)
-R_MIN = 1.0                # portée minimale affichée (m)
-SOURCE_FILTER = None       # ex. "0001" pour ne garder que les mesures faites par cette carte
-LOG_SERIAL = True          # affiche chaque trame série reçue / décodée dans la console
+SMOOTH = 5  # nombre de mesures moyennées pour la position affichée
+STALE_S = 3.0  # un point sans nouvelle mesure disparaît après ce délai (s)
+RAYON = 5  # portée minimale affichée (m)
+SOURCE_FILTER = (
+    "C417"  # ex. "0001" pour ne garder que les mesures faites par cette carte
+)
+LOG_SERIAL = True  # affiche chaque trame série reçue / décodée dans la console
 
 
 # ----------------------------------------------------------------------------
@@ -64,19 +65,17 @@ def reader(ser, tags, lock, stop):
     while not stop.is_set():
         try:
             raw = ser.readline()
-        except Exception as exc: 
+        except Exception:
             return
         if not raw:
             continue
-
         res = decode_ligne(raw)
         if res:
             src, dest, dist, angle, yaw = res
             if LOG_SERIAL:
-                filtered = " (filtré)" if (SOURCE_FILTER and src != SOURCE_FILTER) else ""
                 print(
                     f"{src} -> {dest} | d={dist:.2f} m | "
-                    f"angle={angle:3.0f}° | yaw={yaw:3.0f}°{filtered}"
+                    f"angle={angle:3.0f}° | yaw={yaw:3.0f}°"
                 )
             ingest(tags, lock, *res)
 
@@ -102,7 +101,7 @@ def mean_polar(samples):
 def build_radar(tags, lock):
     fig = plt.figure(figsize=(12, 12))
     ax = fig.add_subplot(111, projection="polar")
-    ax.set_autoscale_on(False)          # la portée est pilotée par update()
+    ax.set_autoscale_on(False)  # la portée est pilotée par update()
     ax.xaxis.set_major_formatter(NullFormatter())  # pas de graduations d'angle
 
     dots = {}
@@ -121,12 +120,9 @@ def build_radar(tags, lock):
                 pos[key] = (d, alpha)
                 dest_names[key] = samples[-1][3]
 
-        rmax = max(
-            [R_MIN] + [d * 1.15 for d, _ in pos.values()]
-        )
-        step = ring_step(rmax)
-        ticks = [i * step for i in range(1, int(rmax / step + 1e-9) + 1)]
-        ax.set_ylim(0, rmax)
+        step = ring_step(RAYON)
+        ticks = [i * step for i in range(1, int(RAYON / step + 1e-9) + 1)]
+        ax.set_ylim(0, RAYON)
         ax.set_rticks(ticks)
         ax.set_yticklabels([f"{r:g} m" for r in ticks])
 
@@ -134,9 +130,16 @@ def build_radar(tags, lock):
             if key not in dots:
                 (dots[key],) = ax.plot([], [], "o", ms=10)
                 labels[key] = ax.text(
-                    0, 0, "", fontsize=9, fontweight="bold",
-                    ha="center", va="bottom",
-                    bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.75),
+                    0,
+                    0,
+                    "",
+                    fontsize=9,
+                    fontweight="bold",
+                    ha="center",
+                    va="bottom",
+                    bbox=dict(
+                        boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.75
+                    ),
                 )
 
             if key in pos:
@@ -144,9 +147,8 @@ def build_radar(tags, lock):
                 dest = dest_names[key]
                 dots[key].set_data([alpha], [d])
                 dots[key].set_visible(True)
-
                 # Petit décalage radial pour éviter que le texte ne recouvre le point
-                r_offset = max(rmax * 0.04, 0.05)
+                r_offset = max(RAYON * 0.04, 0.05)
                 labels[key].set_position((alpha, d + r_offset))
                 labels[key].set_text(dest)
                 labels[key].set_visible(True)
@@ -170,9 +172,12 @@ def main():
 
     fig, update = build_radar(tags, lock)
     anim = FuncAnimation(fig, update, interval=100, cache_frame_data=False)  # noqa: F841
+
     try:
         plt.show()
     except KeyboardInterrupt:
+        pass
+    finally:
         stop.set()
         thread.join(timeout=1)
         ser.close()

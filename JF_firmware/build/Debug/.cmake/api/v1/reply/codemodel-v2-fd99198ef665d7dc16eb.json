@@ -2,11 +2,12 @@
 	"configurations" : 
 	[
 		{
+			"abstractTargets" : [],
 			"directories" : 
 			[
 				{
 					"build" : ".",
-					"jsonFile" : "directory-.-Debug-f5ebdc15457944623624.json",
+					"jsonFile" : "directory-.-Debug-b23a0b23c080df4d29ba.json",
 					"minimumCMakeVersion" : 
 					{
 						"string" : "3.20"
@@ -39,7 +40,7 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "JF_firmware::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-JF_firmware-Debug-6668e89546777e7ea7bd.json",
+					"jsonFile" : "target-JF_firmware-Debug-5140122a3c83c95fd3b9.json",
 					"name" : "JF_firmware",
 					"projectIndex" : 0
 				}
@@ -55,6 +56,6 @@
 	"version" : 
 	{
 		"major" : 2,
-		"minor" : 6
+		"minor" : 11
 	}
 }

@@ -7,7 +7,7 @@
 			{
 				"id" : "GNU",
 				"implicit" : {},
-				"path" : "/usr/bin/arm-none-eabi-gcc",
+				"path" : "/home/jf/.local/share/stm32cube/bundles/gnu-tools-for-stm32/15.3.1+st.1/bin/arm-none-eabi-gcc",
 				"version" : ""
 			},
 			"language" : "ASM",
@@ -29,8 +29,8 @@
 					"linkFrameworkDirectories" : [],
 					"linkLibraries" : []
 				},
-				"path" : "/usr/bin/arm-none-eabi-gcc",
-				"version" : "13.2.1"
+				"path" : "/home/jf/.local/share/stm32cube/bundles/gnu-tools-for-stm32/15.3.1+st.1/bin/arm-none-eabi-gcc",
+				"version" : "15.3.1"
 			},
 			"language" : "C",
 			"sourceFileExtensions" : 
@@ -50,8 +50,8 @@
 					"linkFrameworkDirectories" : [],
 					"linkLibraries" : []
 				},
-				"path" : "/usr/bin/arm-none-eabi-g++",
-				"version" : "13.2.1"
+				"path" : "/home/jf/.local/share/stm32cube/bundles/gnu-tools-for-stm32/15.3.1+st.1/bin/arm-none-eabi-g++",
+				"version" : "15.3.1"
 			},
 			"language" : "CXX",
 			"sourceFileExtensions" : 
@@ -76,6 +76,6 @@
 	"version" : 
 	{
 		"major" : 1,
-		"minor" : 0
+		"minor" : 1
 	}
 }
