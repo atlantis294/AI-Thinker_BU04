@@ -1,0 +1,5 @@
+/home/jf/Documents/These_CAS_ISL/AI-Thinker_BU04/JF_firmware/Core/Src/stm32f1xx_hal_msp.c:62:6:HAL_MspInit	24	static
+/home/jf/Documents/These_CAS_ISL/AI-Thinker_BU04/JF_firmware/Core/Src/stm32f1xx_hal_msp.c:89:6:HAL_SPI_MspInit	40	static
+/home/jf/Documents/These_CAS_ISL/AI-Thinker_BU04/JF_firmware/Core/Src/stm32f1xx_hal_msp.c:130:6:HAL_SPI_MspDeInit	16	static
+/home/jf/Documents/These_CAS_ISL/AI-Thinker_BU04/JF_firmware/Core/Src/stm32f1xx_hal_msp.c:160:6:HAL_UART_MspInit	40	static
+/home/jf/Documents/These_CAS_ISL/AI-Thinker_BU04/JF_firmware/Core/Src/stm32f1xx_hal_msp.c:200:6:HAL_UART_MspDeInit	16	static

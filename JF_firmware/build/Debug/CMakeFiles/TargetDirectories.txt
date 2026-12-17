@@ -1,0 +1,3 @@
+/home/jf/Documents/These_CAS_ISL/AI-Thinker_BU04/JF_firmware/build/Debug/CMakeFiles/JF_firmware.dir
+/home/jf/Documents/These_CAS_ISL/AI-Thinker_BU04/JF_firmware/build/Debug/CMakeFiles/edit_cache.dir
+/home/jf/Documents/These_CAS_ISL/AI-Thinker_BU04/JF_firmware/build/Debug/CMakeFiles/rebuild_cache.dir

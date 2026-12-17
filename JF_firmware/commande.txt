@@ -1,0 +1,4 @@
+cmake --build build/Debug
+arm-none-eabi-objcopy -O binary build/Debug/JF_firmware.elf build/Debug/JF_firmware.bin
+sudo stm32flash -w build/Debug/JF_firmware.bin -v -g 0x08000000 /dev/ttyUSB0
+sudo stty -F /dev/ttyUSB0 115200 cs8 -cstopb -parenb raw -echo && sudo cat /dev/ttyUSB0
